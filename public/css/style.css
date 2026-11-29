@@ -622,6 +622,7 @@ h1, h2, h3 {
   font-size: 80px;
   line-height: 1;
   color: var(--marinho);
+  text-align: center;
 }
 
 .numero p {
