@@ -60,6 +60,14 @@
               <button type="button" class="botao" id="quiz-comecar">
                 Começar quiz <span>→</span>
               </button>
+              <div class="quiz-acoes">
+                <a href="./quiz-situacoes.html" class="botao-contorno">
+                  Quiz extra: situações de jogo
+                </a>
+                <a href="./quiz-posicoes.html" class="botao-contorno">
+                  Quiz extra: posições e papéis
+                </a>
+              </div>
             </div>
 
             <div class="quiz-jogo" id="quiz-jogo" hidden>
@@ -93,14 +101,20 @@
               <span class="etiqueta">Fim de jogo</span>
               <h2>Quiz <span>finalizado.</span></h2>
               <p class="quiz-resultado-texto">
-                Entre ou crie sua conta para ver o seu desempenho e acompanhar
-                sua evolução a cada tentativa.
+                Sua tentativa foi concluída. Escolha como quer seguir.
               </p>
-              <div class="quiz-acoes">
-                <a href="./cadastro.html#cadastro" class="botao"
-                  >Criar conta <span>→</span></a
-                >
+
+              <div class="quiz-acoes" id="quiz-acoes-visitante">
+                <a href="./cadastro.html#cadastro" class="botao">
+                  Criar conta <span>→</span>
+                </a>
                 <a href="./cadastro.html" class="botao-contorno">Entrar</a>
+              </div>
+
+              <div class="quiz-acoes" id="quiz-acoes-logado" hidden>
+                <a href="./dashboard.html" class="botao">
+                  Ver meu progresso <span>→</span>
+                </a>
               </div>
             </div>
           </div>

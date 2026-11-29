@@ -1,4 +1,4 @@
-const perguntas = [
+const perguntas = window.perguntasQuiz || [
   {
     pergunta: 'Em que ano William G. Morgan criou o esporte, então chamado de "mintonette"?',
     correta: "1895",
@@ -65,6 +65,7 @@ const perguntas = [
   }
 ];
 
+const tipoQuizAtual = window.tipoQuizAtual || "principal";
 const letras = ["A", "B", "C", "D"];
 
 const cartao = document.getElementById("quiz");
@@ -81,8 +82,9 @@ const caixaExplicacao = document.getElementById("quiz-explicacao");
 const tituloExplicacao = document.getElementById("quiz-explicacao-titulo");
 const textoExplicacao = document.getElementById("quiz-explicacao-texto");
 const botaoAcao = document.getElementById("quiz-acao");
-
 const botaoComecar = document.getElementById("quiz-comecar");
+const acoesVisitante = document.getElementById("quiz-acoes-visitante");
+const acoesLogado = document.getElementById("quiz-acoes-logado");
 
 let indiceAtual = 0;
 let acertos = 0;
@@ -203,6 +205,22 @@ function confirmar() {
 
 function mostrarResultado() {
   mostrarTela(telaResultado);
+
+  let usuarioEstaLogado = false;
+
+  try {
+    const usuario = JSON.parse(
+      sessionStorage.getItem("usuarioLogado") || "null"
+    );
+
+    usuarioEstaLogado = Boolean(usuario && usuario.id);
+  } catch {
+    usuarioEstaLogado = false;
+  }
+
+  acoesVisitante.hidden = usuarioEstaLogado;
+  acoesLogado.hidden = !usuarioEstaLogado;
+
   voltarAoCartao();
 }
 
