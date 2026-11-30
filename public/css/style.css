@@ -808,3 +808,9 @@ h1, h2, h3 {
     height: 320px;
   }
 }
+
+button.botao-entrar {
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}

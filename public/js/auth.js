@@ -290,12 +290,9 @@ formularios.login.addEventListener("submit", async (evento) => {
         }
 
         // Guarda os dados básicos da sessão no navegador.
-        sessionStorage.setItem("usuarioLogado", JSON.stringify(dados));
+        localStorage.setItem("usuarioLogado", JSON.stringify(dados));
 
-        concluir(
-            "Boa jogada!",
-            `Bem-vindo de volta, ${dados.nome}! Seu login foi realizado com sucesso.`
-        );
+        window.location.href = "./dashboard.html";
 
     } catch (erro) {
 
@@ -438,10 +435,17 @@ formularios.cadastro.addEventListener("submit", async (evento) => {
 
         }
 
-        concluir(
-            "Conta criada com sucesso!",
-            "Seus dados foram enviados para o banco de dados. Agora você já pode entrar em quadra."
+        localStorage.setItem(
+            "usuarioLogado",
+            JSON.stringify({
+                id: dados.id,
+                nome: dados.nome,
+                email: dados.email,
+                posicao: dados.posicao
+            })
         );
+
+        window.location.href = "./dashboard.html";
 
     } catch (erro) {
 

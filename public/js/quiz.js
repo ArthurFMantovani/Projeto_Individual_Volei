@@ -206,11 +206,20 @@ function confirmar() {
 function mostrarResultado() {
   mostrarTela(telaResultado);
 
+  const textoResultado = document.querySelector(".quiz-resultado-texto");
+
+  try {
+    sessionStorage.setItem(
+      "tentativaPendente",
+      JSON.stringify({ tipoQuiz: tipoQuizAtual, acertos: acertos })
+    );
+  } catch {}
+
   let usuarioEstaLogado = false;
 
   try {
     const usuario = JSON.parse(
-      sessionStorage.getItem("usuarioLogado") || "null"
+      localStorage.getItem("usuarioLogado") || "null"
     );
 
     usuarioEstaLogado = Boolean(usuario && usuario.id);
@@ -220,6 +229,15 @@ function mostrarResultado() {
 
   acoesVisitante.hidden = usuarioEstaLogado;
   acoesLogado.hidden = !usuarioEstaLogado;
+
+  if (usuarioEstaLogado) {
+    textoResultado.textContent = "Salvando sua tentativa...";
+    window.location.href = "./dashboard.html";
+    return;
+  }
+
+  textoResultado.textContent =
+    "Entre ou crie uma conta para salvar esta tentativa e ver seu desempenho na dashboard.";
 
   voltarAoCartao();
 }

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard · Let'sV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="pagina-dash">
+    <header class="dash-topo">
+      <button
+        type="button"
+        class="logo dash-logo"
+        id="dash-logo"
+        aria-expanded="false"
+        aria-controls="dash-menu"
+        title="Abrir menu"
+      >
+        Let's<span>V</span>
+        <span class="dash-logo-dica">Menu</span>
+      </button>
+      <div class="dash-usuario-bloco">
+        <p class="dash-usuario" id="dash-usuario"></p>
+        <span class="dash-posicao" id="dash-posicao"></span>
+      </div>
+    </header>
+
+    <nav class="dash-menu" id="dash-menu" aria-hidden="true">
+      <a href="./index.html">Início</a>
+      <a href="./historia.html">História</a>
+      <a href="./quiz.html">Quiz</a>
+      <button type="button" class="dash-menu-sair" id="dash-sair">Sair</button>
+    </nav>
+
+    <main class="dash-conteudo">
+      <section class="dash-cabecalho">
+        <span class="etiqueta">Meu progresso</span>
+        <h1>Olá, <span id="dash-nome"></span></h1>
+
+        <div class="dash-abas" role="tablist">
+          <button type="button" class="dash-aba" role="tab" data-quiz="principal">
+            Quiz principal
+          </button>
+          <button type="button" class="dash-aba" role="tab" data-quiz="situacoes">
+            Situações de jogo
+          </button>
+          <button type="button" class="dash-aba" role="tab" data-quiz="posicoes">
+            Posições e papéis
+          </button>
+        </div>
+      </section>
+
+      <p class="dash-status" id="dash-status" role="status">
+        Carregando seus dados...
+      </p>
+
+      <section class="dash-vazio" id="dash-vazio" hidden>
+        <h2>Nada por aqui ainda.</h2>
+        <p>Você ainda não fez este quiz. Faça uma tentativa para ver seu desempenho.</p>
+        <a href="./quiz.html" class="botao" id="dash-vazio-link">
+          Fazer o quiz <span>→</span>
+        </a>
+      </section>
+
+      <div id="dash-dados" hidden>
+        <section class="kpis">
+          <article class="kpi">
+            <span class="kpi-rotulo">Tentativas</span>
+            <strong class="kpi-valor" id="kpi-total"></strong>
+            <p class="kpi-nota">feitas neste quiz</p>
+          </article>
+
+          <article class="kpi">
+            <span class="kpi-rotulo">Última tentativa</span>
+            <strong class="kpi-valor" id="kpi-ultima"></strong>
+            <p class="kpi-nota" id="kpi-ultima-nota"></p>
+          </article>
+
+          <article class="kpi">
+            <span class="kpi-rotulo">Tentativa anterior</span>
+            <strong class="kpi-valor" id="kpi-anterior"></strong>
+            <p class="kpi-nota" id="kpi-anterior-nota"></p>
+          </article>
+
+          <article class="kpi" id="kpi-variacao-card">
+            <span class="kpi-rotulo">Variação</span>
+            <strong class="kpi-valor" id="kpi-variacao"></strong>
+            <p class="kpi-nota" id="kpi-variacao-nota"></p>
+          </article>
+        </section>
+
+        <section class="graficos">
+          <article class="painel">
+            <h2>Evolução</h2>
+            <p class="painel-nota">Acertos nas últimas 10 tentativas</p>
+            <div class="grafico">
+              <canvas id="grafico-linha"></canvas>
+            </div>
+          </article>
+
+          <article class="painel">
+            <h2>Última tentativa</h2>
+            <p class="painel-nota">Porcentagem de acertos</p>
+            <div class="grafico grafico-pizza">
+              <canvas id="grafico-pizza"></canvas>
+            </div>
+            <p class="dash-mensagem" id="dash-mensagem"></p>
+                        <div class="dash-desafio">
+              <p>Deseja desafiar novamente seu conhecimento?</p>
+              <a href="./quiz.html" class="botao" id="dash-refazer">
+                Refazer Quiz! <span>→</span>
+              </a>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <script src="./js/dashboard.js"></script>
+  </body>
+</html>
