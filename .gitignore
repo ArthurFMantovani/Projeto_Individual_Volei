@@ -7,3 +7,7 @@ package-lock.json
 web-data-viz/
 
 documentação projeto/
+
+tmp/
+
+output/
